@@ -1,3 +1,11 @@
+# Node modules
+node_modules/
+
+# Entornos (backend y frontend)
+.env
+.env.local
+.env.*.local
+
 # Logs
 logs
 *.log
