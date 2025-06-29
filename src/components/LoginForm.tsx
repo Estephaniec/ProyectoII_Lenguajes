@@ -1,28 +1,53 @@
 import { useState } from "react";
-import type { FormEvent } from "react";
-import axios from "axios";
 import { useNavigate, Link } from "react-router-dom";
 
 export default function LoginForm() {
-  const [email, setEmail] = useState<string>("");
-  const [password, setPassword] = useState<string>("");
-  const [error, setError] = useState<string>("");
+  const [step, setStep] = useState<"credentials" | "otp">("credentials");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [otp, setOtp] = useState("");
+  const [error, setError] = useState("");
   const navigate = useNavigate();
 
-  const handleLogin = async (e: FormEvent) => {
+  const handleStep1 = async (e: React.FormEvent) => {
     e.preventDefault();
+    setError("");
+
     try {
-      const response = await axios.post("http://localhost:/auth/login", {
-        email,
-        password,
+      const res = await fetch("http://localhost:3000/api/auth/login-step1", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, password }),
       });
 
-      const token = response.data.token;
-      localStorage.setItem("token", token);
+      const data = await res.json();
+      if (!res.ok) return setError(data.message || "Error");
 
+      setStep("otp");
+    } catch {
+      setError("Error de conexión");
+    }
+  };
+
+  const handleStep2 = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setError("");
+
+    try {
+      const res = await fetch("http://localhost:3000/api/auth/login-step2", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, otp }),
+      });
+
+      const data = await res.json();
+      if (!res.ok) return setError(data.message || "Error OTP");
+
+      localStorage.setItem("accessToken", data.accessToken);
+      localStorage.setItem("refreshToken", data.refreshToken);
       navigate("/dashboard");
-    } catch (err: any) {
-      setError(err.response?.data?.message || "Error al iniciar sesión");
+    } catch {
+      setError("Error de conexión");
     }
   };
 
@@ -35,45 +60,47 @@ export default function LoginForm() {
           </div>
         </div>
         <h2 className="text-2xl font-bold">Iniciar sesión</h2>
-
-        <form
-          onSubmit={handleLogin}
-          className="bg-gray-800 p-6 rounded-xl space-y-4 shadow-md"
-        >
-          <div>
-            <label className="block text-sm font-medium mb-1 text-white">
-              Correo electrónico
-            </label>
+        
+        {step === "credentials" ? (
+          <form onSubmit={handleStep1} className="bg-gray-800 p-6 rounded-xl space-y-4 shadow-md">
             <input
               type="email"
+              placeholder="Correo"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full rounded-md bg-gray-900 text-white border border-gray-700 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              className="w-full bg-gray-900 text-white border border-gray-700 px-3 py-2 rounded-md"
               required
             />
-          </div>
-          <div>
-            <label className="block text-sm font-medium mb-1 text-white">
-              Contraseña
-            </label>
             <input
               type="password"
+              placeholder="Contraseña"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="w-full rounded-md bg-gray-900 text-white border border-gray-700 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              className="w-full bg-gray-900 text-white border border-gray-700 px-3 py-2 rounded-md"
               required
             />
-          </div>
-          {error && (
-            <p className="text-red-500 text-sm text-left">{error}</p>
-          )}
-          <button
-            type="submit"
-            className="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-2 rounded-md transition"
-          >
-            Iniciar sesión
-          </button>
-        </form>
+            {error && <p className="text-red-500 text-sm">{error}</p>}
+            <button className="w-full bg-indigo-600 hover:bg-indigo-700 text-white py-2 rounded-md">
+              Continuar
+            </button>
+          </form>
+        ) : (
+          <form onSubmit={handleStep2} className="bg-gray-800 p-6 rounded-xl space-y-4 shadow-md">
+            <input
+              type="text"
+              placeholder="Código OTP"
+              value={otp}
+              onChange={(e) => setOtp(e.target.value)}
+              className="w-full bg-gray-900 text-white border border-gray-700 px-3 py-2 rounded-md"
+              required
+              maxLength={6}
+            />
+            {error && <p className="text-red-500 text-sm">{error}</p>}
+            <button className="w-full bg-indigo-600 hover:bg-indigo-700 text-white py-2 rounded-md">
+              Iniciar sesión
+            </button>
+          </form>
+        )}
 
         <p className="text-sm text-gray-400">
           ¿No tienes una cuenta?{" "}

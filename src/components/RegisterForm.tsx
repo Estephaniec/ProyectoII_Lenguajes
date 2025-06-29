@@ -1,10 +1,9 @@
 import { useState } from "react";
 import type { FormEvent } from "react";
-import axios from "axios";
 import { Link } from "react-router-dom";
 
 export default function RegisterForm() {
-  const [nombre, setNombre] = useState("");
+  const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [qrCode, setQrCode] = useState("");
@@ -12,13 +11,23 @@ export default function RegisterForm() {
   const handleRegister = async (e: FormEvent) => {
     e.preventDefault();
     try {
-      const response = await axios.post<{ qr: string }>(
-        "http://localhost:/auth/register",
-        { nombre, email, password }
-      );
-      setQrCode(response.data.qr);
+      const response = await fetch("http://localhost:3000/api/auth/register", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ name, email, password }),
+      });
+
+      if (!response.ok) {
+        const errorData = await response.json();
+        throw new Error(errorData.message || "Error desconocido");
+      }
+
+      const data: { qr: string } = await response.json();
+      setQrCode(data.qr);
     } catch (error: any) {
-      alert("Error al registrar: " + (error.response?.data?.message || "Error desconocido"));
+      alert("Error al registrar: " + error.message);
     }
   };
 
@@ -40,8 +49,8 @@ export default function RegisterForm() {
             <label className="block text-sm font-medium mb-1 text-white">Nombre completo</label>
             <input
               type="text"
-              value={nombre}
-              onChange={(e) => setNombre(e.target.value)}
+              value={name}
+              onChange={(e) => setName(e.target.value)}
               className="w-full rounded-md bg-gray-900 text-white border border-gray-700 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500"
               required
             />
