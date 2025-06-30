@@ -4,14 +4,14 @@ const jwt = require('jsonwebtoken');
 const speakeasy = require("speakeasy");
 const QRCode = require("qrcode");
 
-const generateAccessToken = (user) => {
-    return jwt.sign({ id: user._id }, process.env.JWT_SECRET, {
+const generateAccessToken = (id) => {
+    return jwt.sign({ id }, process.env.JWT_SECRET, {
         expiresIn: process.env.JWT_EXPIRES_IN,
     });
 };
 
-const generateRefreshToken = (user) => {
-    return jwt.sign({ id: user._id }, process.env.JWT_REFRESH_SECRET, {
+const generateRefreshToken = (id) => {
+    return jwt.sign({ id }, process.env.JWT_REFRESH_SECRET, {
         expiresIn: process.env.JWT_REFRESH_EXPIRES_IN,
     });
 };
@@ -55,45 +55,45 @@ const registerUser = async (req, res) => {
 
 // Validar credenciales
 const loginStep1 = async (req, res) => {
-  const { email, password } = req.body;
+    const { email, password } = req.body;
 
-  const user = await User.findOne({ email });
-  if (!user) {
-    return res.status(404).json({ error: true, message: "Usuario no encontrado" });
-  }
+    const user = await User.findOne({ email });
+    if (!user) {
+        return res.status(404).json({ error: true, message: "Usuario no encontrado" });
+    }
 
-  const isMatch = bcrypt.compareSync(password, user.password);
-  if (!isMatch) {
-    return res.status(400).json({ error: true, message: "Contraseña inválida" });
-  }
+    const isMatch = bcrypt.compareSync(password, user.password);
+    if (!isMatch) {
+        return res.status(400).json({ error: true, message: "Contraseña inválida" });
+    }
 
-  return res.status(200).json({ message: "Credenciales válidas", email });
+    return res.status(200).json({ message: "Credenciales válidas", email });
 };
 
 // Validar OTP
 const loginStep2 = async (req, res) => {
-  const { email, otp } = req.body;
+    const { email, otp } = req.body;
 
-  const user = await User.findOne({ email });
-  if (!user) {
-    return res.status(404).json({ error: true, message: "Usuario no encontrado" });
-  }
+    const user = await User.findOne({ email });
+    if (!user) {
+        return res.status(404).json({ error: true, message: "Usuario no encontrado" });
+    }
 
-  const verified = speakeasy.totp.verify({
-    secret: user.otpSecret,
-    encoding: 'base32',
-    token: otp,
-    window: 1,
-  });
+    const verified = speakeasy.totp.verify({
+        secret: user.otpSecret,
+        encoding: 'base32',
+        token: otp,
+        window: 1,
+    });
 
-  if (!verified) {
-    return res.status(400).json({ error: true, message: "Código OTP inválido" });
-  }
+    if (!verified) {
+        return res.status(400).json({ error: true, message: "Código OTP inválido" });
+    }
 
-  const accessToken = generateAccessToken(user);
-  const refreshToken = generateRefreshToken(user);
+    const accessToken = generateAccessToken(user._id);
+    const refreshToken = generateRefreshToken(user._id);
 
-  return res.status(200).json({ message: "Login exitoso", accessToken, refreshToken });
+    return res.status(200).json({ message: "Login exitoso", accessToken, refreshToken });
 };
 
 const refreshToken = async (req, res) => {
@@ -104,20 +104,17 @@ const refreshToken = async (req, res) => {
             return res.status(401).json({ error: "No autorizado: refreshToken faltante" });
         }
 
-        jwt.verify(refreshToken, process.env.JWT_REFRESH_SECRET, (err, decoded) => {
-            if (err) {
-                return res.status(403).json({ error: "Refresh token inválido o expirado" });
-            }
+        const decoded = jwt.verify(refreshToken, process.env.JWT_REFRESH_SECRET);
+        console.log("Refresh token decodificado:", decoded.id);
+        const newAccessToken = generateAccessToken(decoded.id);
+        console.log("Nuevo accessToken generado");
 
-            const newAccessToken = generateAccessToken({ id: decoded.id });
-            console.log("Nuevo accessToken generado");
+        return res.status(200).json({ accessToken: newAccessToken });
 
-            return res.status(200).json({ accessToken: newAccessToken });
-        });
 
     } catch (error) {
         console.error("Error en refresh token:", error);
-        return res.status(500).json({ error: "Error interno del servidor" });
+        return res.status(500).json({ error: "Refresh token inválido o expirado." });
     }
 };
 

@@ -25,6 +25,23 @@ const purchaseFlight = async (req, res) => {
   }
 };
 
+const getPurchasesByUser = async (req, res) => {
+  try {
+    console.log("User ID:", req.user.id); // Verifica el ID del usuario
+    const userId = req.user.id;
+    
+    const purchases = await Purchase.find({ user: userId })
+      .populate("flight") // Trae los datos del vuelo
+      .sort({ createdAt: -1 }); // Más recientes primero
+
+    res.json(purchases);
+  } catch (error) {
+    res.status(500).json({ error: true, message: error.message });
+  }
+};
+
+
 module.exports = {
   purchaseFlight,
+  getPurchasesByUser
 };
