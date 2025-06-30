@@ -96,6 +96,9 @@ export default function RegisterForm() {
               Escanea este código con Google Authenticator:
             </p>
             <img src={qrCode} alt="Código QR" className="mx-auto w-40 h-40" />
+            <p className="text-sm text-gray-300 mb-2">
+              Lo necesitas para iniciar sesión de forma segura. Dirígete al inicio de sesión.
+            </p>
           </div>
         )}
       </div>

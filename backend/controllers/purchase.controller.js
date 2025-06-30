@@ -1,0 +1,30 @@
+const Purchase = require("../models/Purchase");
+const Flight = require("../models/Flight");
+
+const purchaseFlight = async (req, res) => {
+  try {
+    const userId = req.user.id;
+    const flightId = req.params.flightId;
+
+    const flight = await Flight.findById(flightId);
+    if (!flight) {
+      return res.status(404).json({ error: true, message: "Vuelo no encontrado" });
+    }
+
+    const purchase = new Purchase({
+      user: userId,
+      flight: flightId,
+      date: new Date(),
+    });
+
+    await purchase.save();
+
+    res.status(201).json({ message: "Compra realizada con éxito" });
+  } catch (error) {
+    res.status(500).json({ error: true, message: error.message });
+  }
+};
+
+module.exports = {
+  purchaseFlight,
+};

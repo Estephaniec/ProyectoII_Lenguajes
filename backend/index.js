@@ -3,6 +3,7 @@ const cors = require('cors');
 require('dotenv').config();
 const connectToDatabase = require("./db/config");
 const authRoutes = require("./routes/auth.route");
+const apiRouter = require("./api.router");
 const app = express();
 const PORT = process.env.PORT || 3000;
 
@@ -15,7 +16,12 @@ app.get('/', (req, res) => {
   res.status(200).send("Hello world");
 });
 
+// Ruta pública de registro e inicio de sesión
+// Se deja el api/ para identificar que es la api pero no tiene middleware
 app.use("/api/auth", authRoutes);
+
+// Todas las rutas protegidas van bajo /api
+app.use("/api", apiRouter);
 
 app.listen(PORT, () => {
   console.log(`API is running on http://localhost:${PORT}`);

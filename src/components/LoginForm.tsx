@@ -45,7 +45,7 @@ export default function LoginForm() {
 
       localStorage.setItem("accessToken", data.accessToken);
       localStorage.setItem("refreshToken", data.refreshToken);
-      navigate("/dashboard");
+      navigate("/home");
     } catch {
       setError("Error de conexión");
     }
@@ -60,7 +60,7 @@ export default function LoginForm() {
           </div>
         </div>
         <h2 className="text-2xl font-bold">Iniciar sesión</h2>
-        
+
         {step === "credentials" ? (
           <form onSubmit={handleStep1} className="bg-gray-800 p-6 rounded-xl space-y-4 shadow-md">
             <input
