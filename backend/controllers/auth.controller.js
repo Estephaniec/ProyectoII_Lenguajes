@@ -1,7 +1,6 @@
 const User = require('../models/User');
 const bcrypt = require('bcrypt');
 const jwt = require('jsonwebtoken');
-const JWT_SECRET = process.env.JWT_SECRET;
 const speakeasy = require("speakeasy");
 const QRCode = require("qrcode");
 
@@ -97,9 +96,34 @@ const loginStep2 = async (req, res) => {
   return res.status(200).json({ message: "Login exitoso", accessToken, refreshToken });
 };
 
+const refreshToken = async (req, res) => {
+    try {
+        const { refreshToken } = req.body;
+
+        if (!refreshToken) {
+            return res.status(401).json({ error: "No autorizado: refreshToken faltante" });
+        }
+
+        jwt.verify(refreshToken, process.env.JWT_REFRESH_SECRET, (err, decoded) => {
+            if (err) {
+                return res.status(403).json({ error: "Refresh token inválido o expirado" });
+            }
+
+            const newAccessToken = generateAccessToken({ id: decoded.id });
+            console.log("Nuevo accessToken generado");
+
+            return res.status(200).json({ accessToken: newAccessToken });
+        });
+
+    } catch (error) {
+        console.error("Error en refresh token:", error);
+        return res.status(500).json({ error: "Error interno del servidor" });
+    }
+};
 
 module.exports = {
     registerUser,
     loginStep1,
-    loginStep2
+    loginStep2,
+    refreshToken,
 };

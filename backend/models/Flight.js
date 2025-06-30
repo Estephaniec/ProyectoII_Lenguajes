@@ -6,15 +6,23 @@ const FlightSchema = new mongoose.Schema({
     required: true,
     unique: true,
   },
-  origin: {
+  originCountry: {
     type: String,
     required: true,
   },
-  destination: {
+  originAirport: {
     type: String,
     required: true,
   },
   originTimezone: {
+    type: String,
+    required: true,
+  },
+  destinationCountry: {
+    type: String,
+    required: true,
+  },
+  destinationAirport: {
     type: String,
     required: true,
   },
