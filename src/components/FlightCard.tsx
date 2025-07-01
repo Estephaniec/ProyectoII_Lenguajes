@@ -25,17 +25,17 @@ export default function FlightCard({ flight, timezone, onPurchase, showButton = 
 
   return (
     <div className="bg-gradient-to-br from-gray-800 to-gray-900 p-5 rounded-2xl shadow-xl space-y-2 border border-gray-700 hover:border-indigo-500 transition duration-200">
-      <p><strong>✈️ {t("flightCode")}:</strong> {flight.code}</p>
-      <p><strong>🛫 {t("origin country")}:</strong> {flight.originCountry}</p>
-      <p><strong>🧳 {t("origin airport")}:</strong> {flight.originAirport}</p>
-      <p><strong>🛬 {t("destination")}:</strong> {flight.destinationCountry}</p>
-      <p><strong>🧳 {t("destination airport")}:</strong> {flight.destinationAirport}</p>
-      <p><strong>🕒 {t("departureLocal")}:</strong> {departureLocal}</p>
-      <p><strong>🕓 {t("arrivalLocal")}:</strong> {arrivalLocal}</p>
+      <p><strong>✈️ {t("flight.code")}:</strong> {flight.code}</p>
+      <p><strong>🛫 {t("flight.originCountry")}:</strong> {flight.originCountry}</p>
+      <p><strong>🧳 {t("flight.originAirport")}:</strong> {flight.originAirport}</p>
+      <p><strong>🛬 {t("flight.destinationCountry")}:</strong> {flight.destinationCountry}</p>
+      <p><strong>🧳 {t("flight.destinationAirport")}:</strong> {flight.destinationAirport}</p>
+      <p><strong>🕒 {t("flight.departureLocal")}:</strong> {departureLocal}</p>
+      <p><strong>🕓 {t("flight.arrivalLocal")}:</strong> {arrivalLocal}</p>
       {departureUserTZ && (
         <>
-          <p><strong>🌍 {t("departureUserTZ")}:</strong> {departureUserTZ}</p>
-          <p><strong>🌍 {t("arrivalUserTZ")}:</strong> {arrivalUserTZ}</p>
+          <p><strong>🌍 {t("flight.departureUserTZ")}:</strong> {departureUserTZ}</p>
+          <p><strong>🌍 {t("flight.arrivalUserTZ")}:</strong> {arrivalUserTZ}</p>
         </>
       )}
       {showButton && (
@@ -43,7 +43,7 @@ export default function FlightCard({ flight, timezone, onPurchase, showButton = 
           onClick={onPurchase}
           className="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded font-semibold transition transform hover:scale-105 w-full mt-2"
         >
-          {t("purchase")}
+          {t("flight.purchase")}
         </button>
       )}
     </div>

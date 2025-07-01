@@ -16,9 +16,9 @@ app.get('/', (req, res) => {
   res.status(200).send("Hello world");
 });
 
-/* Importar y ejecutar el job de generación de vuelos
+// Importar y ejecutar el job de generación de vuelos
 const startFlightJob = require("./jobs/generate-flights");
-startFlightJob();*/
+startFlightJob();
 
 // Ruta pública de registro e inicio de sesión
 // Se deja el api/ para identificar que es la api pero no tiene middleware

@@ -1,0 +1,83 @@
+{
+    "index": {
+        "welcomeTitle": "Bienvenido a AeroStar",
+        "welcomeText": "Explora y compra vuelos fácilmente con tu cuenta. Gestiona tus compras y accede a tu historial en un solo lugar.",
+        "loginBtn": "Iniciar sesión",
+        "registerBtn": "Regístrate"
+    },
+    "register": {
+        "title": "Crear una cuenta",
+        "fullName": "Nombre completo",
+        "email": "Correo electrónico",
+        "password": "Contraseña",
+        "registerBtn": "Registrarse",
+        "alreadyAccount": "¿Ya tienes una cuenta?",
+        "login": "Inicia sesión",
+        "qrInfo1": "Escanea este código con Google Authenticator:",
+        "qrInfo2": "Lo necesitas para iniciar sesión de forma segura. Dirígete al inicio de sesión.",
+        "registerError": "Error al registrar:"
+    },
+    "login": {
+        "title": "Iniciar sesión",
+        "email": "Correo",
+        "password": "Contraseña",
+        "continue": "Continuar",
+        "otpPlaceholder": "Código OTP",
+        "loginBtn": "Iniciar sesión",
+        "noAccount": "¿No tienes una cuenta?",
+        "register": "Regístrate",
+        "error": "Credenciales inválidas",
+        "otpError": "Código OTP inválido",
+        "connectionError": "Error de conexión"
+    },
+    "flight": {
+        "code": "Código de vuelo",
+        "originCountry": "País de origen",
+        "originAirport": "Aeropuerto de origen",
+        "destinationCountry": "País de destino",
+        "destinationAirport": "Aeropuerto de destino",
+        "departureLocal": "Salida local",
+        "arrivalLocal": "Llegada local",
+        "departureUserTZ": "Hora de salida según zona",
+        "arrivalUserTZ": "Hora de llegada según zona",
+        "purchase": "Comprar"
+    },
+    "header": {
+        "timezone": "Zona horaria",
+        "changeLanguage": "Idioma",
+        "logout": "Cerrar sesión"
+    },
+    "timezones": {
+        "cr": "Costa Rica",
+        "ny": "Nueva York",
+        "madrid": "Madrid",
+        "tokyo": "Japón",
+        "buenosAires": "Buenos Aires",
+        "london": "Londres",
+        "utc": "UTC"
+    },
+    "languages": {
+        "es": "Español",
+        "en": "Inglés"
+    },
+    "buttons": {
+        "purchaseHistory": "Historial de compras",
+        "backToHome": "Volver al inicio"
+    },
+    "home": {
+        "purchaseSuccess": "Compra exitosa",
+        "purchaseFailed": "Compra fallida",
+        "errorLoading": "Error cargando vuelos.",
+        "purchaseHistory": "Historial de compras",
+        "welcome": "Bienvenido a Flight Booker"
+    },
+    "modalPurchase": {
+        "closeBtn": "Cerrar"
+    },
+    "history": {
+        "title": "Historial de compras",
+        "homeBtn": "Inicio",
+        "noPurchases": "Aún no has hecho ninguna compra.",
+        "purchaseDate": "Fecha de compra"
+    }
+}

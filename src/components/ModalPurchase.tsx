@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { useTranslation } from "react-i18next";
 
 interface ModalPurchaseProps {
   type: "success" | "error";
@@ -8,6 +9,7 @@ interface ModalPurchaseProps {
 }
 
 export default function ModalPurchase({ type, message, onClose }: ModalPurchaseProps) {
+  const { t } = useTranslation();
   const [show, setShow] = useState(true);
 
   useEffect(() => {
@@ -59,7 +61,7 @@ export default function ModalPurchase({ type, message, onClose }: ModalPurchaseP
               }}
               className="mt-2 text-white bg-gray-800 hover:bg-gray-900 px-4 py-2 rounded-lg transition"
             >
-              Cerrar
+              {t("modalPurchase.closeBtn")}
             </button>
           </motion.div>
         </motion.div>

@@ -1,0 +1,83 @@
+{
+    "index": {
+        "welcomeTitle": "Welcome to AeroStar",
+        "welcomeText": "Explore and book flights easily with your account. Manage your purchases and access your history in one place.",
+        "loginBtn": "Log in",
+        "registerBtn": "Register"
+    },
+    "register": {
+        "title": "Create an account",
+        "fullName": "Full name",
+        "email": "Email",
+        "password": "Password",
+        "registerBtn": "Register",
+        "alreadyAccount": "Already have an account?",
+        "login": "Log in",
+        "qrInfo1": "Scan this code with Google Authenticator:",
+        "qrInfo2": "You will need it to log in securely. Go to login.",
+        "registerError": "Registration error:"
+    },
+    "login": {
+        "title": "Login",
+        "email": "Email",
+        "password": "Password",
+        "continue": "Continue",
+        "otpPlaceholder": "Enter OTP",
+        "loginBtn": "Login",
+        "noAccount": "Don't have an account?",
+        "register": "Register",
+        "error": "Invalid email or password.",
+        "otpError": "Invalid OTP code.",
+        "connectionError": "Unable to connect. Please try again."
+    },
+    "flight": {
+        "code": "Flight code",
+        "originCountry": "Origin country",
+        "originAirport": "Origin airport",
+        "destinationCountry": "Destination country",
+        "destinationAirport": "Destination airport",
+        "departureLocal": "Local departure",
+        "arrivalLocal": "Local arrival",
+        "departureUserTZ": "Your departure time",
+        "arrivalUserTZ": "Your arrival time",
+        "purchase": "Purchase"
+    },
+    "header": {
+        "timezone": "Timezone",
+        "changeLanguage": "Language",
+        "logout": "Logout"
+    },
+    "timezones": {
+        "cr": "Costa Rica",
+        "ny": "New York",
+        "madrid": "Madrid",
+        "tokyo": "Japan",
+        "buenosAires": "Buenos Aires",
+        "london": "London",
+        "utc": "UTC"
+    },
+    "languages": {
+        "es": "Spanish",
+        "en": "English"
+    },
+    "buttons": {
+        "purchaseHistory": "Purchase history",
+        "backToHome": "Back to home"
+    },
+    "home": {
+        "purchaseSuccess": "Purchase success",
+        "purchaseFailed": "Purchase failed",
+        "errorLoading": "Error loading flights.",
+        "purchaseHistory": "Purchase History",
+        "welcome": "Welcome to Flight Booker"
+    },
+    "modalPurchase": {
+        "closeBtn": "Close"
+    },
+    "history": {
+        "title": "Purchase History",
+        "homeBtn": "Home",
+        "noPurchases": "You have not made any purchases yet.",
+        "purchaseDate": "Purchase date"
+    }
+}

@@ -1,6 +1,6 @@
 const airports = [
   { country: "Costa Rica", airport: "Aeropuerto Juan Santamaría", tz: "America/Costa_Rica" },
-  { country: "Estados Unidos", airport: "Aeropuerto JFK", tz: "America/New_York" },
+  { country: "Estados Unidos", airport: "Aeropuerto John F. Kennedy", tz: "America/New_York" },
   { country: "España", airport: "Aeropuerto Adolfo Suárez Madrid-Barajas", tz: "Europe/Madrid" },
   { country: "Japón", airport: "Aeropuerto Internacional de Narita", tz: "Asia/Tokyo" },
   { country: "Argentina", airport: "Aeropuerto Internacional de Ezeiza", tz: "America/Argentina/Buenos_Aires" },

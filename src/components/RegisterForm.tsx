@@ -1,8 +1,11 @@
 import { useState } from "react";
 import type { FormEvent } from "react";
 import { Link } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 
 export default function RegisterForm() {
+  const { t } = useTranslation();
+
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -21,13 +24,13 @@ export default function RegisterForm() {
 
       if (!response.ok) {
         const errorData = await response.json();
-        throw new Error(errorData.message || "Error desconocido");
+        throw new Error(errorData.message || t("register.registerError"));
       }
 
       const data: { qr: string } = await response.json();
       setQrCode(data.qr);
     } catch (error: any) {
-      alert("Error al registrar: " + error.message);
+      alert(t("register.registerError") + " " + error.message);
     }
   };
 
@@ -39,14 +42,16 @@ export default function RegisterForm() {
             <span className="text-2xl font-bold text-white">👩🏽‍✈️👨🏽‍✈️</span>
           </div>
         </div>
-        <h2 className="text-2xl font-bold">Crear una cuenta</h2>
+        <h2 className="text-2xl font-bold">{t("register.title")}</h2>
 
         <form
           onSubmit={handleRegister}
           className="bg-gray-800 p-6 rounded-xl space-y-4 shadow-md"
         >
           <div>
-            <label className="block text-sm font-medium mb-1 text-white">Nombre completo</label>
+            <label className="block text-sm font-medium mb-1 text-white">
+              {t("register.fullName")}
+            </label>
             <input
               type="text"
               value={name}
@@ -56,7 +61,9 @@ export default function RegisterForm() {
             />
           </div>
           <div>
-            <label className="block text-sm font-medium mb-1 text-white">Correo electrónico</label>
+            <label className="block text-sm font-medium mb-1 text-white">
+              {t("register.email")}
+            </label>
             <input
               type="email"
               value={email}
@@ -66,7 +73,9 @@ export default function RegisterForm() {
             />
           </div>
           <div>
-            <label className="block text-sm font-medium mb-1 text-white">Contraseña</label>
+            <label className="block text-sm font-medium mb-1 text-white">
+              {t("register.password")}
+            </label>
             <input
               type="password"
               value={password}
@@ -79,26 +88,22 @@ export default function RegisterForm() {
             type="submit"
             className="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-2 rounded-md transition"
           >
-            Registrarse
+            {t("register.registerBtn")}
           </button>
         </form>
 
         <p className="text-sm text-gray-400">
-          ¿Ya tienes una cuenta?{" "}
+          {t("register.alreadyAccount")}{" "}
           <Link to="/login" className="text-indigo-400 hover:underline">
-            Inicia sesión
+            {t("register.login")}
           </Link>
         </p>
 
         {qrCode && (
           <div className="mt-6 text-center">
-            <p className="text-sm text-gray-300 mb-2">
-              Escanea este código con Google Authenticator:
-            </p>
-            <img src={qrCode} alt="Código QR" className="mx-auto w-40 h-40" />
-            <p className="text-sm text-gray-300 mb-2">
-              Lo necesitas para iniciar sesión de forma segura. Dirígete al inicio de sesión.
-            </p>
+            <p className="text-sm text-gray-300 mb-2">{t("register.qrInfo1")}</p>
+            <img src={qrCode} alt="QR Code" className="mx-auto w-40 h-40" />
+            <p className="text-sm text-gray-300 mb-2">{t("register.qrInfo2")}</p>
           </div>
         )}
       </div>

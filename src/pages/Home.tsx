@@ -6,17 +6,23 @@ import type { Flight } from "../models/Flight";
 import ModalPurchase from "../components/ModalPurchase";
 import FlightCard from "../components/FlightCard";
 import HeaderBar from "../components/HeaderBar";
+import { countryMap } from "../utils/countryMap";
+import i18n from "../../i18n";
 
 export default function Home() {
   const { t } = useTranslation();
   const navigate = useNavigate();
 
+  // Estado para los datos originales sin traducir
+  const [flightsRaw, setFlightsRaw] = useState<Flight[]>([]);
+  // Estado para los vuelos traducidos según idioma activo
   const [flights, setFlights] = useState<Flight[]>([]);
   const [timezone, setTimezone] = useState("America/Costa_Rica");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [modal, setModal] = useState<{ type: "success" | "error"; message: string } | null>(null);
 
+  // Carga inicial de vuelos, guardamos originales en flightsRaw
   useEffect(() => {
     const accessToken = localStorage.getItem("accessToken");
     const refreshToken = localStorage.getItem("refreshToken");
@@ -31,14 +37,27 @@ export default function Home() {
         return res.json();
       })
       .then((data: Flight[]) => {
-        setFlights(data);
+        setFlightsRaw(data);
         setLoading(false);
       })
       .catch(() => {
-        setError(t("errorLoading"));
+        setError(t("home.errorLoading"));
         setLoading(false);
       });
   }, [t, navigate]);
+
+  // Cuando cambia el idioma o los vuelos originales, traducimos y seteamos flights
+  useEffect(() => {
+    const lang = i18n.language;
+
+    const translated = flightsRaw.map((flight) => ({
+      ...flight,
+      originCountry: countryMap[lang][flight.originCountry] || flight.originCountry,
+      destinationCountry: countryMap[lang][flight.destinationCountry] || flight.destinationCountry,
+    }));
+
+    setFlights(translated);
+  }, [i18n.language, flightsRaw]);
 
   const handlePurchase = async (flightId: string) => {
     const res = await fetchWithAuth(
@@ -48,9 +67,9 @@ export default function Home() {
     );
 
     if (res.ok) {
-      setModal({ type: "success", message: t("Purchase success") });
+      setModal({ type: "success", message: t("home.purchaseSuccess") });
     } else {
-      setModal({ type: "error", message: t("Purchase failed") });
+      setModal({ type: "error", message: t("home.purchaseFailed") });  // ojo, corregí mayúscula F aquí
     }
   };
 
@@ -79,10 +98,10 @@ export default function Home() {
         onTimezoneChange={setTimezone}
         showTimezone={true}
         rightButtonPath="/history"
-        rightButtonLabel={t("purchaseHistory")}
+        rightButtonLabel={t("home.purchaseHistory")}
       />
 
-      <h2 className="text-2xl font-bold mb-6">{t("welcome")}</h2>
+      <h2 className="text-2xl font-bold mb-6">{t("home.welcome")}</h2>
 
       <div className="grid sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {flights.map((flight) => (

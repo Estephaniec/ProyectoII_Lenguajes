@@ -1,7 +1,9 @@
 import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 
 export default function LoginForm() {
+  const { t } = useTranslation();
   const [step, setStep] = useState<"credentials" | "otp">("credentials");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -21,11 +23,11 @@ export default function LoginForm() {
       });
 
       const data = await res.json();
-      if (!res.ok) return setError(data.message || "Error");
+      if (!res.ok) return setError(data.message || t("login.error"));
 
       setStep("otp");
     } catch {
-      setError("Error de conexión");
+      setError(t("login.connectionError"));
     }
   };
 
@@ -41,13 +43,13 @@ export default function LoginForm() {
       });
 
       const data = await res.json();
-      if (!res.ok) return setError(data.message || "Error OTP");
+      if (!res.ok) return setError(data.message || t("login.otpError"));
 
       localStorage.setItem("accessToken", data.accessToken);
       localStorage.setItem("refreshToken", data.refreshToken);
       navigate("/home");
     } catch {
-      setError("Error de conexión");
+      setError(t("login.connectionError"));
     }
   };
 
@@ -59,13 +61,13 @@ export default function LoginForm() {
             <span className="text-2xl font-bold text-white">🔐</span>
           </div>
         </div>
-        <h2 className="text-2xl font-bold">Iniciar sesión</h2>
+        <h2 className="text-2xl font-bold">{t("login.title")}</h2>
 
         {step === "credentials" ? (
           <form onSubmit={handleStep1} className="bg-gray-800 p-6 rounded-xl space-y-4 shadow-md">
             <input
               type="email"
-              placeholder="Correo"
+              placeholder={t("login.email")}
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               className="w-full bg-gray-900 text-white border border-gray-700 px-3 py-2 rounded-md"
@@ -73,7 +75,7 @@ export default function LoginForm() {
             />
             <input
               type="password"
-              placeholder="Contraseña"
+              placeholder={t("login.password")}
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               className="w-full bg-gray-900 text-white border border-gray-700 px-3 py-2 rounded-md"
@@ -81,14 +83,14 @@ export default function LoginForm() {
             />
             {error && <p className="text-red-500 text-sm">{error}</p>}
             <button className="w-full bg-indigo-600 hover:bg-indigo-700 text-white py-2 rounded-md">
-              Continuar
+              {t("login.continue")}
             </button>
           </form>
         ) : (
           <form onSubmit={handleStep2} className="bg-gray-800 p-6 rounded-xl space-y-4 shadow-md">
             <input
               type="text"
-              placeholder="Código OTP"
+              placeholder={t("login.otpPlaceholder")}
               value={otp}
               onChange={(e) => setOtp(e.target.value)}
               className="w-full bg-gray-900 text-white border border-gray-700 px-3 py-2 rounded-md"
@@ -97,15 +99,15 @@ export default function LoginForm() {
             />
             {error && <p className="text-red-500 text-sm">{error}</p>}
             <button className="w-full bg-indigo-600 hover:bg-indigo-700 text-white py-2 rounded-md">
-              Iniciar sesión
+              {t("login.loginBtn")}
             </button>
           </form>
         )}
 
         <p className="text-sm text-gray-400">
-          ¿No tienes una cuenta?{" "}
+          {t("login.noAccount")}{" "}
           <Link to="/register" className="text-indigo-400 hover:underline">
-            Regístrate
+            {t("login.register")}
           </Link>
         </p>
       </div>
