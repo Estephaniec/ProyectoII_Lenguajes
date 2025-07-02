@@ -74,16 +74,16 @@ export default function PurchaseHistory() {
       {purchases.length === 0 ? (
         <p className="text-center text-gray-400">{t("history.noPurchases")}</p>
       ) : (
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="flex flex-col gap-6">
           {purchases.map((p) => (
             <div key={p._id} className="space-y-2">
               <p className="text-sm text-indigo-400 font-semibold">
                 {t("history.purchaseDate")}: {new Date(p.date).toLocaleDateString()}
               </p>
-              <FlightCard 
-                flight={p.flight} 
-                showButton={false} 
-                t={t} 
+              <FlightCard
+                flight={p.flight}
+                showButton={false}
+                t={t}
                 timezone={timezone}
               />
             </div>

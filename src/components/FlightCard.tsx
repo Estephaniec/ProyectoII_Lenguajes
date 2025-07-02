@@ -32,7 +32,7 @@ export default function FlightCard({ flight, timezone, onPurchase, showButton = 
   );
 
   return (
-    <div className="bg-gradient-to-br from-gray-800 to-gray-900 p-5 rounded-2xl shadow-xl space-y-2 border border-gray-700 hover:border-indigo-500 transition duration-200">
+    <div className="w-full bg-gradient-to-br from-gray-800 to-gray-900 p-5 rounded-2xl shadow-xl space-y-2 border border-gray-700 hover:border-indigo-500 transition duration-200">
       <Label icon={Plane} label={t("flight.code")} value={flight.code} />
       <Label icon={PlaneTakeoff} label={t("flight.originCountry")} value={flight.originCountry} />
       <Label icon={MapPin} label={t("flight.originAirport")} value={flight.originAirport} />

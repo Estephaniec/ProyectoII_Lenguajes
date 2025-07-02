@@ -150,7 +150,7 @@ export default function Home() {
 
       <h2 className="text-2xl font-bold mb-6">{t("home.welcome")}</h2>
 
-      <div className="grid sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div className="flex flex-col gap-6">
         {flights.map((flight) => (
           <FlightCard
             key={flight._id}
