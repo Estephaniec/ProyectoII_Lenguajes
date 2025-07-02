@@ -9,13 +9,19 @@ const purchaseFlight = async (req, res) => {
     const flight = await Flight.findById(flightId);
     if (!flight) {
       return res.status(404).json({ error: true, message: "Vuelo no encontrado" });
-    }
+    }    
 
     const purchase = new Purchase({
       user: userId,
       flight: flightId,
       date: new Date(),
     });
+
+    //Validar que el usuario no haya comprado el vuelo antes
+    const duplicateFlight = await Purchase.findOne({ user: userId, flight: flightId });
+    if (duplicateFlight) {
+      return res.status(400).json({ error: true, message: "Ya has comprado este vuelo" });
+    }
 
     await purchase.save();
 

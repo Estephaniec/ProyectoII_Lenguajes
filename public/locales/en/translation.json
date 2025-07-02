@@ -67,6 +67,8 @@
     "home": {
         "purchaseSuccess": "Purchase success",
         "purchaseFailed": "Purchase failed",
+        "alreadyPurchased": "You have already purchased this flight",
+        "noFlights": "No flights available yet",
         "errorLoading": "Error loading flights.",
         "purchaseHistory": "Purchase History",
         "welcome": "Welcome to AeroStar"

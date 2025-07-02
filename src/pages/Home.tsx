@@ -90,7 +90,15 @@ export default function Home() {
     if (res.ok) {
       setModal({ type: "success", message: t("home.purchaseSuccess") });
     } else {
-      setModal({ type: "error", message: t("home.purchaseFailed") });  // ojo, corregí mayúscula F aquí
+      const data = await res.json();
+
+      const backendMessage = data?.message;
+      const translated =
+        backendMessage === "Ya has comprado este vuelo"
+          ? t("home.alreadyPurchased")
+          : t("home.purchaseFailed");
+
+      setModal({ type: "error", message: translated });
     }
   };
 
@@ -102,7 +110,25 @@ export default function Home() {
     );
   }
 
-  if (error) return <p className="text-red-500 text-center">{error}</p>;
+  if (error) {
+    return <p className="text-red-500 text-center">{error}</p>;
+  }
+
+  if (!loading && flights.length === 0) {
+    return (
+      <div className="p-4 text-white bg-gray-900 min-h-screen">
+        <HeaderBar
+          timezone={timezone}
+          onTimezoneChange={setTimezone}
+          showTimezone={true}
+          rightButtonPath="/history"
+          rightButtonLabel={t("home.purchaseHistory")}
+        />
+        <h2 className="text-2xl font-bold mb-6">{t("home.welcome")}</h2>
+        <p className="text-center text-gray-400">{t("home.noFlights")}</p>
+      </div>
+    );
+  }
 
   return (
     <div className="p-4 text-white bg-gray-900 min-h-screen">
