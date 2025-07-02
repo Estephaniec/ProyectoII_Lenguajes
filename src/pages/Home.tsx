@@ -31,20 +31,41 @@ export default function Home() {
       return;
     }
 
-    fetchWithAuth("http://localhost:3000/api/flights", {}, navigate)
-      .then((res) => {
-        if (!res.ok) throw new Error("Error fetching flights");
-        return res.json();
-      })
-      .then((data: Flight[]) => {
-        setFlightsRaw(data);
-        setLoading(false);
-      })
-      .catch(() => {
-        setError(t("home.errorLoading"));
-        setLoading(false);
-      });
+    let pollingInterval: ReturnType<typeof setInterval>;
+
+    const fetchFlights = () => {
+      fetchWithAuth("http://localhost:3000/api/flights", {}, navigate)
+        .then((res) => {
+          if (!res.ok) throw new Error("Error fetching flights");
+          return res.json();
+        })
+        .then((data: Flight[]) => {
+          setFlightsRaw((prev) => {
+            const oldIds = prev.map((f) => f._id).join(",");
+            const newIds = data.map((f) => f._id).join(",");
+            if (oldIds !== newIds) return data;
+            return prev; // no cambia si son iguales
+          });
+          setLoading(false);
+        })
+        .catch(() => {
+          setError(t("home.errorLoading"));
+          setLoading(false);
+        });
+    };
+
+    // Primera carga
+    fetchFlights();
+
+    // Polling cada 15s
+    pollingInterval = setInterval(fetchFlights, 15000);
+
+    // Limpiar intervalo al desmontar
+    return () => {
+      clearInterval(pollingInterval);
+    };
   }, [t, navigate]);
+
 
   // Cuando cambia el idioma o los vuelos originales, traducimos y seteamos flights
   useEffect(() => {

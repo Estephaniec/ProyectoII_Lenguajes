@@ -105,7 +105,6 @@ const refreshToken = async (req, res) => {
         }
 
         const decoded = jwt.verify(refreshToken, process.env.JWT_REFRESH_SECRET);
-        console.log("Refresh token decodificado:", decoded.id);
         const newAccessToken = generateAccessToken(decoded.id);
         console.log("Nuevo accessToken generado");
 
