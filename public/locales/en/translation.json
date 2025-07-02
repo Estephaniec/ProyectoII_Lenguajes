@@ -69,7 +69,7 @@
         "purchaseFailed": "Purchase failed",
         "errorLoading": "Error loading flights.",
         "purchaseHistory": "Purchase History",
-        "welcome": "Welcome to Flight Booker"
+        "welcome": "Welcome to AeroStar"
     },
     "modalPurchase": {
         "closeBtn": "Close"

@@ -78,7 +78,7 @@ export default function PurchaseHistory() {
           {purchases.map((p) => (
             <div key={p._id} className="space-y-2">
               <p className="text-sm text-indigo-400 font-semibold">
-                🛒 {t("history.purchaseDate")}: {new Date(p.date).toLocaleDateString()}
+                {t("history.purchaseDate")}: {new Date(p.date).toLocaleDateString()}
               </p>
               <FlightCard 
                 flight={p.flight} 
