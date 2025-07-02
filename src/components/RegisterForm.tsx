@@ -10,9 +10,11 @@ export default function RegisterForm() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [qrCode, setQrCode] = useState("");
+  const [errorMessage, setErrorMessage] = useState("");
 
   const handleRegister = async (e: FormEvent) => {
     e.preventDefault();
+    setErrorMessage(""); // Limpiar errores previos
     try {
       const response = await fetch("http://localhost:3000/api/auth/register", {
         method: "POST",
@@ -30,7 +32,7 @@ export default function RegisterForm() {
       const data: { qr: string } = await response.json();
       setQrCode(data.qr);
     } catch (error: any) {
-      alert(t("register.registerError") + " " + error.message);
+      setErrorMessage(t("register.registerError") + ": " + error.message);
     }
   };
 
@@ -42,7 +44,14 @@ export default function RegisterForm() {
             <span className="text-2xl font-bold text-white">👩🏽‍✈️👨🏽‍✈️</span>
           </div>
         </div>
+
         <h2 className="text-2xl font-bold">{t("register.title")}</h2>
+
+        {errorMessage && (
+          <div className="bg-red-800 border border-red-500 text-red-200 px-4 py-3 rounded-lg text-sm text-left">
+            {errorMessage}
+          </div>
+        )}
 
         <form
           onSubmit={handleRegister}
