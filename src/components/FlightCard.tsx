@@ -3,13 +3,14 @@ import type { Flight } from "../models/Flight";
 
 interface Props {
   flight: Flight;
-  timezone?: string;
-  onPurchase?: () => void;
-  showButton?: boolean;
-  t: (key: string) => string;
+  timezone?: string;               // Zona horaria seleccionada por el usuario (opcional)
+  onPurchase?: () => void;        // Función que se ejecuta al hacer clic en el botón de compra (opcional)
+  showButton?: boolean;           // Si se debe mostrar el botón de compra
+  t: (key: string) => string;     // Función de traducción (i18next)
 }
 
 export default function FlightCard({ flight, timezone, onPurchase, showButton = false, t }: Props) {
+  // Fecha de salida y llegada en la zona horaria del aeropuerto de origen y destino
   const departureLocal = new Date(flight.departureUTC).toLocaleString("es-CR", {
     timeZone: flight.originTimezone,
   });
@@ -17,6 +18,7 @@ export default function FlightCard({ flight, timezone, onPurchase, showButton = 
     timeZone: flight.destinationTimezone,
   });
 
+  // Fecha de salida y llegada convertidas a la zona horaria del usuario
   const departureUserTZ = timezone
     ? new Date(flight.departureUTC).toLocaleString("es-CR", { timeZone: timezone })
     : null;
@@ -24,6 +26,7 @@ export default function FlightCard({ flight, timezone, onPurchase, showButton = 
     ? new Date(flight.arrivalUTC).toLocaleString("es-CR", { timeZone: timezone })
     : null;
 
+  // Componente interno para mostrar un ícono, una etiqueta y su valor
   const Label = ({ icon: Icon, label, value }: { icon: any; label: string; value: string }) => (
     <p className="flex items-center gap-2">
       <Icon className="w-4 h-4 text-indigo-400" />
@@ -40,12 +43,16 @@ export default function FlightCard({ flight, timezone, onPurchase, showButton = 
       <Label icon={MapPin} label={t("flight.destinationAirport")} value={flight.destinationAirport} />
       <Label icon={Clock} label={t("flight.departureLocal")} value={departureLocal} />
       <Label icon={Clock} label={t("flight.arrivalLocal")} value={arrivalLocal} />
+      
+      {/* Muestra horarios en la zona horaria del usuario*/}
       {departureUserTZ && (
         <>
           <Label icon={Globe} label={t("flight.departureUserTZ")} value={departureUserTZ} />
           <Label icon={Globe} label={t("flight.arrivalUserTZ")} value={arrivalUserTZ!} />
         </>
       )}
+
+      {/* Botón para realizar la compra del vuelo */}
       {showButton && (
         <button
           onClick={onPurchase}

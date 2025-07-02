@@ -13,17 +13,22 @@ export default function Home() {
   const { t } = useTranslation();
   const navigate = useNavigate();
 
-  // Estado para los datos originales sin traducir
+  // Estado que guarda la lista de vuelos recibidos directamente del backend (sin traducción)
   const [flightsRaw, setFlightsRaw] = useState<Flight[]>([]);
-  // Estado para los vuelos traducidos según idioma activo
+  // Estado que almacena los vuelos ya traducidos según el idioma activo
   const [flights, setFlights] = useState<Flight[]>([]);
+  // Zona horaria seleccionada para mostrar horarios localizados para el usuario
   const [timezone, setTimezone] = useState("America/Costa_Rica");
+  // Indicador para mostrar estado de carga mientras se obtienen los vuelos
   const [loading, setLoading] = useState(true);
+  // Mensaje de error en caso de fallas al obtener datos
   const [error, setError] = useState("");
+  // Estado para mostrar modal de notificaciones (éxito o error) al realizar una compra
   const [modal, setModal] = useState<{ type: "success" | "error"; message: string } | null>(null);
 
-  // Carga inicial de vuelos, guardamos originales en flightsRaw
+  // useEffect para cargar inicialmente la lista de vuelos desde el backend
   useEffect(() => {
+    // Verificar si el usuario tiene tokens de autenticación; si no, redirigir al login
     const accessToken = localStorage.getItem("accessToken");
     const refreshToken = localStorage.getItem("refreshToken");
     if (!accessToken || !refreshToken) {
@@ -33,6 +38,7 @@ export default function Home() {
 
     let pollingInterval: ReturnType<typeof setInterval>;
 
+    // Función para hacer fetch a la API y actualizar la lista de vuelos
     const fetchFlights = () => {
       fetchWithAuth("http://localhost:3000/api/flights", {}, navigate)
         .then((res) => {
@@ -40,11 +46,12 @@ export default function Home() {
           return res.json();
         })
         .then((data: Flight[]) => {
+          // Solo actualizar el estado si la lista de vuelos ha cambiado para evitar renders innecesarios
           setFlightsRaw((prev) => {
             const oldIds = prev.map((f) => f._id).join(",");
             const newIds = data.map((f) => f._id).join(",");
             if (oldIds !== newIds) return data;
-            return prev; // no cambia si son iguales
+            return prev; // No cambia si las listas son iguales
           });
           setLoading(false);
         })
@@ -54,23 +61,23 @@ export default function Home() {
         });
     };
 
-    // Primera carga
+    // Llamada inicial para cargar los vuelos
     fetchFlights();
 
-    // Polling cada 15s
+    // Polling: ayuda a refrescar la lista cada 15 segundos para mostrar vuelos nuevos sin recargar la página
     pollingInterval = setInterval(fetchFlights, 15000);
 
-    // Limpiar intervalo al desmontar
+    // Limpiar intervalo
     return () => {
       clearInterval(pollingInterval);
     };
   }, [t, navigate]);
 
-
-  // Cuando cambia el idioma o los vuelos originales, traducimos y seteamos flights
+  // useEffect para traducir los nombres de países de los vuelos cuando cambian el idioma
   useEffect(() => {
     const lang = i18n.language;
 
+    // Mapear la lista original de vuelos agregando traducciones a países usando countryMap
     const translated = flightsRaw.map((flight) => ({
       ...flight,
       originCountry: countryMap[lang][flight.originCountry] || flight.originCountry,
@@ -80,6 +87,7 @@ export default function Home() {
     setFlights(translated);
   }, [i18n.language, flightsRaw]);
 
+  // Función para manejar la compra de un vuelo
   const handlePurchase = async (flightId: string) => {
     const res = await fetchWithAuth(
       `http://localhost:3000/api/purchase/${flightId}`,
@@ -88,10 +96,11 @@ export default function Home() {
     );
 
     if (res.ok) {
+      // Mostrar modal de éxito si la compra fue exitosa
       setModal({ type: "success", message: t("home.purchaseSuccess") });
     } else {
+      // Mostrar modal de error con mensaje traducido según respuesta del backend
       const data = await res.json();
-
       const backendMessage = data?.message;
       const translated =
         backendMessage === "Ya has comprado este vuelo"
@@ -102,6 +111,7 @@ export default function Home() {
     }
   };
 
+  // Mostrar spinner mientras se cargan los vuelos
   if (loading) {
     return (
       <div className="flex justify-center items-center min-h-screen text-white">
@@ -110,10 +120,12 @@ export default function Home() {
     );
   }
 
+  // Mostrar mensaje de error si la carga falló
   if (error) {
     return <p className="text-red-500 text-center">{error}</p>;
   }
 
+  // Mostrar mensaje si no hay vuelos disponibles después de la carga
   if (!loading && flights.length === 0) {
     return (
       <div className="p-4 text-white bg-gray-900 min-h-screen">
@@ -132,6 +144,7 @@ export default function Home() {
 
   return (
     <div className="p-4 text-white bg-gray-900 min-h-screen">
+      {/* Modal de notificaciones para mostrar resultados de compra */}
       {modal && (
         <ModalPurchase
           type={modal.type}
@@ -140,6 +153,7 @@ export default function Home() {
         />
       )}
 
+      {/* Barra superior con selección de zona horaria y botón para historial de compras */}
       <HeaderBar
         timezone={timezone}
         onTimezoneChange={setTimezone}
@@ -150,6 +164,7 @@ export default function Home() {
 
       <h2 className="text-2xl font-bold mb-6">{t("home.welcome")}</h2>
 
+      {/* Lista de vuelos, usando el componente FlightCard y botón para comprar */}
       <div className="flex flex-col gap-6">
         {flights.map((flight) => (
           <FlightCard

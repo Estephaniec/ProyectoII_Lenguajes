@@ -4,13 +4,14 @@ import { useTranslation } from "react-i18next";
 
 export default function LoginForm() {
   const { t } = useTranslation();
-  const [step, setStep] = useState<"credentials" | "otp">("credentials");
+  const [step, setStep] = useState<"credentials" | "otp">("credentials"); // Controla en qué paso del login está el usuario
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [otp, setOtp] = useState("");
   const [error, setError] = useState("");
   const navigate = useNavigate();
 
+  // Primer paso: envía email y contraseña para validación
   const handleStep1 = async (e: React.FormEvent) => {
     e.preventDefault();
     setError("");
@@ -25,12 +26,14 @@ export default function LoginForm() {
       const data = await res.json();
       if (!res.ok) return setError(data.message || t("login.error"));
 
+      // Si las credenciales son válidas, se pasa al paso de OTP
       setStep("otp");
     } catch {
       setError(t("login.connectionError"));
     }
   };
 
+  // Segundo paso: envía el código OTP para autenticación final
   const handleStep2 = async (e: React.FormEvent) => {
     e.preventDefault();
     setError("");
@@ -45,6 +48,7 @@ export default function LoginForm() {
       const data = await res.json();
       if (!res.ok) return setError(data.message || t("login.otpError"));
 
+      // Guarda los tokens en localStorage y redirige al home
       localStorage.setItem("accessToken", data.accessToken);
       localStorage.setItem("refreshToken", data.refreshToken);
       navigate("/home");
@@ -56,13 +60,11 @@ export default function LoginForm() {
   return (
     <div className="min-h-screen flex items-center justify-center bg-gray-900 px-4">
       <div className="w-full max-w-md text-center text-white space-y-6">
-        <div className="flex justify-center">
-          <div className="bg-indigo-500 rounded-full p-3">
-            <span className="text-2xl font-bold text-white">🔐</span>
-          </div>
-        </div>
+
+
         <h2 className="text-2xl font-bold">{t("login.title")}</h2>
 
+        {/* Paso 1: email y contraseña */}
         {step === "credentials" ? (
           <form onSubmit={handleStep1} className="bg-gray-800 p-6 rounded-xl space-y-4 shadow-md">
             <input
@@ -87,6 +89,7 @@ export default function LoginForm() {
             </button>
           </form>
         ) : (
+          // Paso 2: código OTP
           <form onSubmit={handleStep2} className="bg-gray-800 p-6 rounded-xl space-y-4 shadow-md">
             <input
               type="text"
@@ -104,6 +107,7 @@ export default function LoginForm() {
           </form>
         )}
 
+        {/* Enlace a registro */}
         <p className="text-sm text-gray-400">
           {t("login.noAccount")}{" "}
           <Link to="/register" className="text-indigo-400 hover:underline">

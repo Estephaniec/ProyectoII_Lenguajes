@@ -1,3 +1,4 @@
+// Interface para facilitar el manejo de los datos
 export interface Flight {
   _id: string;
   code: string;

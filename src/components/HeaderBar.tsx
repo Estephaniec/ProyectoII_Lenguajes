@@ -2,11 +2,11 @@ import { useTranslation } from "react-i18next";
 import { Link, useNavigate } from "react-router-dom";
 
 interface HeaderBarProps {
-  timezone?: string;
-  onTimezoneChange?: (value: string) => void;
-  showTimezone?: boolean;
-  rightButtonPath: string;
-  rightButtonLabel: string;
+  timezone?: string;                             // Zona horaria seleccionada
+  onTimezoneChange?: (value: string) => void;    // Callback al cambiar zona horaria
+  showTimezone?: boolean;                        // Controla si se muestra el selector de zona horaria
+  rightButtonPath: string;                       // Ruta del botón de la derecha
+  rightButtonLabel: string;                      // Etiqueta traducida del botón de la derecha
 }
 
 export default function HeaderBar({
@@ -19,10 +19,12 @@ export default function HeaderBar({
   const { t, i18n } = useTranslation();
   const navigate = useNavigate();
 
+  // Cambia el idioma de la app
   const changeLanguage = (lang: string) => {
     i18n.changeLanguage(lang);
   };
 
+  // Elimina los tokens del localStorage y redirige al login
   const handleLogout = () => {
     localStorage.removeItem("accessToken");
     localStorage.removeItem("refreshToken");
@@ -31,6 +33,7 @@ export default function HeaderBar({
 
   return (
     <header className="flex flex-wrap gap-4 justify-between items-center mb-6 bg-gray-800 p-4 rounded-xl shadow-lg sticky top-0 z-50 text-white">
+      {/* Selector de zona horaria */}
       {showTimezone && (
         <div className="flex items-center gap-2">
           <label className="text-sm">{t("header.timezone")}</label>
@@ -50,6 +53,7 @@ export default function HeaderBar({
         </div>
       )}
 
+      {/* Selector de idioma */}
       <div className="flex items-center gap-2">
         <label className="text-sm">{t("header.changeLanguage")}</label>
         <select
@@ -62,6 +66,7 @@ export default function HeaderBar({
         </select>
       </div>
 
+      {/* Botón derecho (volver a home o ir al historial) + botón de cerrar sesión */}
       <div className="flex gap-2">
         <Link
           to={rightButtonPath}

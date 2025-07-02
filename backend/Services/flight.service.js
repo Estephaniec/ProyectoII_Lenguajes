@@ -1,3 +1,4 @@
+// Lista de aeropuertos y sus detalles
 const airports = [
   { country: "Costa Rica", airport: "Aeropuerto Juan Santamaría", tz: "America/Costa_Rica" },
   { country: "Estados Unidos", airport: "John F. Kennedy Airport", tz: "America/New_York" },
@@ -7,6 +8,7 @@ const airports = [
   { country: "Reino Unido", airport: "Heathrow Airport", tz: "Europe/London" },
 ];
 
+// Obtiene un aeropuerto aleatorio
 function getRandomAirport() {
   return airports[Math.floor(Math.random() * airports.length)];
 }

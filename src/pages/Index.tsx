@@ -6,6 +6,8 @@ export default function Index() {
   const navigate = useNavigate();
   const { t } = useTranslation();
 
+  // Verifica si el usuario ya está autenticado
+  // Si existe un token válido en localStorage, redirige directamente a /home
   useEffect(() => {
     const token = localStorage.getItem("accessToken");
     if (token) {
@@ -15,11 +17,14 @@ export default function Index() {
 
   return (
     <div className="min-h-screen flex flex-col items-center justify-center bg-gray-900 text-white px-4">
+      {/* Título principal de bienvenida */}
       <h1 className="text-4xl font-bold mb-4">{t("index.welcomeTitle")}</h1>
+      {/* Pequeña descripción del sitio */}
       <p className="mb-8 text-center max-w-xl">
         {t("index.welcomeText")}
       </p>
 
+      {/* Botones para ir a login o registro */}
       <div className="space-x-4">
         <Link
           to="/login"

@@ -4,7 +4,7 @@ const { getRandomAirport } = require("../Services/flight.service");
 const { getDuration } = require("../Services/duration.service");
 
 // Generar código de vuelo aleatorio
-// Formato: FLXXXX, donde XXXX es un número aleatorio de 4 díg
+// Formato: FLXXXX, donde XXXX es un número aleatorio de 4 dígitos
 // Más amigable para mostrar en la página al usuario
 function generateCode() {
   return "FL" + Math.floor(1000 + Math.random() * 9000);
@@ -63,6 +63,7 @@ const generateFlight = async () => {
 
 // Configura un trabajo cron para generar un vuelo cada minuto
 const startFlightJob = () => {
+  // Genera un vuelo cada minuto
   cron.schedule("* * * * *", async () => {
     try {
       await generateFlight();

@@ -3,9 +3,9 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useTranslation } from "react-i18next";
 
 interface ModalPurchaseProps {
-  type: "success" | "error";
-  message: string;
-  onClose: () => void;
+  type: "success" | "error"; // Tipo de mensaje que se mostrará
+  message: string;           // Texto principal del modal
+  onClose: () => void;       // Función que se ejecuta al cerrar el modal
 }
 
 export default function ModalPurchase({ type, message, onClose }: ModalPurchaseProps) {
@@ -13,9 +13,10 @@ export default function ModalPurchase({ type, message, onClose }: ModalPurchaseP
   const [show, setShow] = useState(true);
 
   useEffect(() => {
+    // Auto-cierre del modal después de 2.5 segundos
     const timer = setTimeout(() => {
       setShow(false);
-      setTimeout(onClose, 300);
+      setTimeout(onClose, 300); // Espera a que termine la animación de salida
     }, 2500);
     return () => clearTimeout(timer);
   }, [onClose]);
@@ -23,12 +24,14 @@ export default function ModalPurchase({ type, message, onClose }: ModalPurchaseP
   return (
     <AnimatePresence>
       {show && (
+        // Fondo semitransparente con desenfoque
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/20 backdrop-blur-sm"
         >
+          {/* Contenedor del modal animado */}
           <motion.div
             initial={{ scale: 0.9, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
@@ -38,6 +41,7 @@ export default function ModalPurchase({ type, message, onClose }: ModalPurchaseP
               type === "success" ? "bg-green-100" : "bg-red-100"
             }`}
           >
+            {/* Ícono check o equis según el tipo */}
             <div className="flex justify-center mb-6">
               {type === "success" ? (
                 <div className="bg-green-500 rounded-full p-4 shadow-lg">
@@ -53,7 +57,11 @@ export default function ModalPurchase({ type, message, onClose }: ModalPurchaseP
                 </div>
               )}
             </div>
+
+            {/* Mensaje principal */}
             <h2 className="text-2xl font-bold text-gray-800 mb-4">{message}</h2>
+
+            {/* Botón de cerrar manualmente */}
             <button
               onClick={() => {
                 setShow(false);
