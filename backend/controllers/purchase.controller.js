@@ -27,7 +27,6 @@ const purchaseFlight = async (req, res) => {
 
 const getPurchasesByUser = async (req, res) => {
   try {
-    console.log("User ID:", req.user.id); // Verifica el ID del usuario
     const userId = req.user.id;
     
     const purchases = await Purchase.find({ user: userId })
