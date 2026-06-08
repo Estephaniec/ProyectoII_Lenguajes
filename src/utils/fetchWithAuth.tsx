@@ -1,4 +1,5 @@
 import type { NavigateFunction } from "react-router-dom";
+import { API_BASE } from "./api";
 
  /*
  * @param url URL del recurso a solicitar
@@ -44,7 +45,7 @@ export const fetchWithAuth = async (
       console.warn("Token expirado o inválido, intentando renovar...");
 
       // 6. Petición para renovar el accessToken usando el refreshToken
-      const refreshResponse = await fetch("http://localhost:3000/api/auth/refresh-token", {
+      const refreshResponse = await fetch(`${API_BASE}/api/auth/refresh-token`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

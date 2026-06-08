@@ -1,5 +1,6 @@
 import { useState } from "react";
 import type { FormEvent } from "react";
+import { API_BASE } from "../utils/api";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 
@@ -19,7 +20,7 @@ export default function RegisterForm() {
     setErrorMessage(""); // Limpia errores previos
 
     try {
-      const response = await fetch("http://localhost:3000/api/auth/register", {
+      const response = await fetch(`${API_BASE}/api/auth/register`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

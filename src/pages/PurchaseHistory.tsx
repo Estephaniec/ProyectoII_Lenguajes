@@ -7,6 +7,7 @@ import type { Purchase } from "../models/Purchase";
 import HeaderBar from "../components/HeaderBar";
 import { countryMap } from "../utils/countryMap";
 import i18n from "../../i18n";
+import { API_BASE } from "../utils/api";
 
 export default function PurchaseHistory() {
   const { t } = useTranslation();
@@ -24,7 +25,7 @@ export default function PurchaseHistory() {
   // Effect para cargar historial de compras
   // Utiliza fetchWithAuth que maneja autenticación y redirecciona si hay un problema con el token
   useEffect(() => {
-    fetchWithAuth("http://localhost:3000/api/purchase/history", {}, navigate)
+    fetchWithAuth(`${API_BASE}/api/purchase/history`, {}, navigate)
       .then(res => {
         if (!res.ok) throw new Error("Error");
         return res.json();

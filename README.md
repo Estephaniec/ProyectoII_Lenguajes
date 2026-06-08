@@ -10,7 +10,7 @@ Este proyecto es una aplicación web de reservación de vuelos con autenticació
 - `i18next` para internacionalización con soporte en español e inglés.
 - `ESLint` para análisis de código y buenas prácticas.
 - `Express` en `backend/` para crear la API REST.
-- `MongoDB` o cualquier base de datos compatible con Mongoose como persistencia de usuarios, vuelos y compras.
+- `MongoDB` como base de datos compatible con Mongoose como persistencia de usuarios, vuelos y compras.
 - `jsonwebtoken` para protección de rutas y autenticación.
 
 ## Qué hace el proyecto
@@ -35,6 +35,27 @@ La aplicación permite:
 
 ## Cómo ejecutar el proyecto
 
+### Con Docker (recomendado)
+
+Requiere tener [Docker Desktop](https://www.docker.com/products/docker-desktop/) instalado.
+
+```bash
+docker compose up --build
+```
+
+| Servicio | URL |
+|---|---|
+| Frontend | http://localhost |
+| API backend | http://localhost:3000 |
+
+Para detener los contenedores:
+
+```bash
+docker compose down
+```
+
+### Sin Docker (desarrollo local)
+
 1. Instalar dependencias en el frontend:
 
 ```bash
@@ -57,11 +78,16 @@ npm start
 
 4. Visitar la aplicación en el navegador:
 
-```bash
+```
 http://localhost:5173
 ```
 
-> Nota: Asegúrate de tener configurada la conexión a la base de datos en `backend/db/config.js` antes de iniciar el backend.
+| Servicio | URL |
+|---|---|
+| Frontend | http://localhost:5173 |
+| API backend | http://localhost:3000 |
+
+> Nota: Asegúrate de tener configuradas las variables de entorno en `backend/.env` antes de iniciar el backend.
 
 ## Cómo usar
 

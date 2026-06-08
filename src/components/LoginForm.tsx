@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
+import { API_BASE } from "../utils/api";
 import { useTranslation } from "react-i18next";
 
 export default function LoginForm() {
@@ -17,7 +18,7 @@ export default function LoginForm() {
     setError("");
 
     try {
-      const res = await fetch("http://localhost:3000/api/auth/login-step1", {
+      const res = await fetch(`${API_BASE}/api/auth/login-step1`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email, password }),
@@ -39,7 +40,7 @@ export default function LoginForm() {
     setError("");
 
     try {
-      const res = await fetch("http://localhost:3000/api/auth/login-step2", {
+      const res = await fetch(`${API_BASE}/api/auth/login-step2`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email, otp }),

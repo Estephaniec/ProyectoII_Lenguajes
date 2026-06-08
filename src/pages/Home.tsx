@@ -8,6 +8,7 @@ import FlightCard from "../components/FlightCard";
 import HeaderBar from "../components/HeaderBar";
 import { countryMap } from "../utils/countryMap";
 import i18n from "../../i18n";
+import { API_BASE } from "../utils/api";
 
 export default function Home() {
   const { t } = useTranslation();
@@ -40,7 +41,7 @@ export default function Home() {
 
     // Función para hacer fetch a la API y actualizar la lista de vuelos
     const fetchFlights = () => {
-      fetchWithAuth("http://localhost:3000/api/flights", {}, navigate)
+      fetchWithAuth(`${API_BASE}/api/flights`, {}, navigate)
         .then((res) => {
           if (!res.ok) throw new Error("Error fetching flights");
           return res.json();
@@ -90,7 +91,7 @@ export default function Home() {
   // Función para manejar la compra de un vuelo
   const handlePurchase = async (flightId: string) => {
     const res = await fetchWithAuth(
-      `http://localhost:3000/api/purchase/${flightId}`,
+      `${API_BASE}/api/purchase/${flightId}`,
       { method: "POST" },
       navigate
     );
