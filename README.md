@@ -1,54 +1,77 @@
-# React + TypeScript + Vite
+﻿# Proyecto II - Lenguajes
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Este proyecto es una aplicación web de reservación de vuelos con autenticación, búsqueda de vuelos y un historial de compras.
 
-Currently, two official plugins are available:
+## Tecnologías usadas
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- `React` + `TypeScript` para la interfaz de usuario.
+- `Vite` para el empaquetado y el servidor de desarrollo.
+- `Tailwind CSS` para estilos rápidos y responsivos.
+- `i18next` para internacionalización con soporte en español e inglés.
+- `ESLint` para análisis de código y buenas prácticas.
+- `Express` en `backend/` para crear la API REST.
+- `MongoDB` o cualquier base de datos compatible con Mongoose como persistencia de usuarios, vuelos y compras.
+- `jsonwebtoken` para protección de rutas y autenticación.
 
-## Expanding the ESLint configuration
+## Qué hace el proyecto
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+La aplicación permite:
 
-```js
-export default tseslint.config({
-  extends: [
-    // Remove ...tseslint.configs.recommended and replace with this
-    ...tseslint.configs.recommendedTypeChecked,
-    // Alternatively, use this for stricter rules
-    ...tseslint.configs.strictTypeChecked,
-    // Optionally, add this for stylistic rules
-    ...tseslint.configs.stylisticTypeChecked,
-  ],
-  languageOptions: {
-    // other options...
-    parserOptions: {
-      project: ['./tsconfig.node.json', './tsconfig.app.json'],
-      tsconfigRootDir: import.meta.dirname,
-    },
-  },
-})
+- registrar usuarios y autenticarse.
+- iniciar sesión y mantener sesión con token JWT.
+- buscar vuelos disponibles con origen, destino, fechas y pasajeros.
+- seleccionar y comprar un vuelo.
+- ver el historial de compras del usuario.
+- soportar múltiples idiomas a través de la interfaz.
+
+## Estructura principal
+
+- `src/`: código del frontend de React.
+- `backend/`: código del servidor Express.
+- `public/`: recursos estáticos e internacionalización.
+- `src/components/`: componentes de UI como formularios, tarjetas y modal de compra.
+- `src/pages/`: vistas principales de la aplicación.
+- `src/utils/`: utilidades para peticiones y mapas de datos.
+
+## Cómo ejecutar el proyecto
+
+1. Instalar dependencias en el frontend:
+
+```bash
+npm install
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+2. Ejecutar el frontend:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default tseslint.config({
-  plugins: {
-    // Add the react-x and react-dom plugins
-    'react-x': reactX,
-    'react-dom': reactDom,
-  },
-  rules: {
-    // other rules...
-    // Enable its recommended typescript rules
-    ...reactX.configs['recommended-typescript'].rules,
-    ...reactDom.configs.recommended.rules,
-  },
-})
+```bash
+npm run dev
 ```
+
+3. Abrir otra terminal y entrar al backend:
+
+```bash
+cd backend
+npm install
+npm start
+```
+
+4. Visitar la aplicación en el navegador:
+
+```bash
+http://localhost:5173
+```
+
+> Nota: Asegúrate de tener configurada la conexión a la base de datos en `backend/db/config.js` antes de iniciar el backend.
+
+## Cómo usar
+
+- Regístrate con un nuevo usuario.
+- Inicia sesión con tus credenciales.
+- Busca vuelos usando los campos disponibles.
+- Selecciona un vuelo y completa la compra.
+- Revisa el historial de compras en la sección correspondiente.
+
+## Recomendaciones
+
+- Configurar variables de entorno para la conexión a la base de datos y la clave JWT.
+- Si usas MongoDB local, asegúrate de que el servicio esté corriendo antes de iniciar el backend.
